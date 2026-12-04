@@ -1,0 +1,24 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+______________ test_the_key_is_never_in_what_the_panel_is_given _______________
+
+client = <starlette.testclient.TestClient object at 0x000001493383A510>
+
+    def test_the_key_is_never_in_what_the_panel_is_given(client):
+        brains.GIVEN.clear()
+        view = client.post("/games", headers=HEADERS, json={}).json()
+        client.post(f"/games/{view['id']}/answer", headers=HEADERS, json={"choice": 0})
+        assert brains.GIVEN
+        for given in brains.GIVEN:
+>           assert set(given) == {"question_text", "options_text"}
+E           AssertionError: assert {'options_tex...ter', 'topic'} == {'options_tex...uestion_text'}
+E             
+E             Extra items in the left set:
+E             'topic'
+E             'question_writer'
+E             Use -v to get more diff
+
+tests\test_quiz.py:47: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_quiz.py::test_the_key_is_never_in_what_the_panel_is_given
+1 failed, 16 deselected in 0.64s

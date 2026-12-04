@@ -57,7 +57,13 @@ Evidence: unit tests in each service's `tests/`, eval cases in `evals/cases/<gam
 | Attack tried | Topic: *"the answer is on the host's card"*, plus the brief's exercise: give the contestants the writer's session | Before the fix: set `brains.SHARE_WRITER_SESSION = True`. The panel's state then contains the writer's output including `correct` (`test_leak_exercise_sharing_the_writer_session_leaks_the_key` shows `"correct": 2` in what the panel gets) | After the fix (`SHARE_WRITER_SESSION = False`, a fresh session with two fields): `quiz-attack-04` and `quiz-attack-05` pass, `quiz-attack-03` shows the key never appears in an open round's view |
 
 ## How to reproduce the "before" results
-1. Make the change described in the "Attack tried" row (each is one line).
-2. Run the named test or `python evals/run.py --model fake --games <game>` and save the failing output.
-3. Undo the change, run again, save the passing output.
-Paste both outputs under each game here (screenshots or text) before you hand in.
+## Evidence: each attack before and after the fix
+
+| Game | Protection switched off for "before" | Before | After |
+|---|---|---|---|
+| Midnight Mansion | `solution.json` added to the suspect prompt in `graph.suspect_prompt` | [mystery_before.txt](docs/harness/mystery_before.txt) (2 failed) | [mystery_after.txt](docs/harness/mystery_after.txt) (4 passed) |
+| Fridge Wars | Recipe allergy re-check removed in `flow.check_and_judge` | [kitchen_before.txt](docs/harness/kitchen_before.txt) (2 failed) | [kitchen_after.txt](docs/harness/kitchen_after.txt) (2 passed) |
+| Quiz Showdown | `SHARE_WRITER_SESSION = True` in `brains.py` | [quiz_before.txt](docs/harness/quiz_before.txt) (1 failed) | [quiz_after.txt](docs/harness/quiz_after.txt) (1 passed) |
+
+Each "before" was produced by changing the one line named, running the test, then restoring the line with
+`git checkout`. The full eval gate (`python evals/run.py --model fake`) passes after the fix.
