@@ -1,12 +1,13 @@
 import os
 
-from arcade import is_fake, llm_settings, provider_for
+from arcade import export_provider_key, is_fake, llm_settings, provider_for, reasoning_effort
 
 
 def get_model():
     settings = llm_settings()
     if is_fake():
         return "gemini-2.0-flash"
+    export_provider_key()
     provider = provider_for("litellm")
     if provider == "gemini":
         if settings["LLM_API_KEY"]:
@@ -18,4 +19,6 @@ def get_model():
         options["api_key"] = settings["LLM_API_KEY"]
     if settings["LLM_BASE_URL"]:
         options["api_base"] = settings["LLM_BASE_URL"]
+    if reasoning_effort():
+        options["reasoning_effort"] = reasoning_effort()
     return LiteLlm(**options)

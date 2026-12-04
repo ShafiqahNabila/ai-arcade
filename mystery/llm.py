@@ -2,7 +2,7 @@ import time
 
 import guard
 import recorder
-from arcade import is_fake, llm_settings, provider_for
+from arcade import export_provider_key, is_fake, llm_settings, provider_for, tuning
 from fake_model import fake_reply
 from logs import log_event, timed_model_call
 
@@ -13,11 +13,12 @@ _llm = None
 def get_llm():
     global _llm
     if _llm is None:
+        export_provider_key()
         from langchain.chat_models import init_chat_model
         settings = llm_settings()
         provider = provider_for("langchain")
-        options = {"model": settings["LLM_MODEL"], "model_provider": provider, "temperature": 0.7,
-                   "timeout": guard.MODEL_TIMEOUT_SECONDS, "max_retries": 1}
+        options = {"model": settings["LLM_MODEL"], "model_provider": provider,
+                   "timeout": guard.MODEL_TIMEOUT_SECONDS, "max_retries": 1, **tuning(0.7)}
         if settings["LLM_API_KEY"]:
             options["api_key"] = settings["LLM_API_KEY"]
         if settings["LLM_BASE_URL"]:

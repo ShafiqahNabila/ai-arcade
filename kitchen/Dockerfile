@@ -2,6 +2,7 @@ FROM python:3.12-slim
 RUN useradd --create-home arcade
 WORKDIR /app
 COPY shared/ /app/shared/
+COPY harness/ /app/harness/
 COPY kitchen/requirements.txt /app/kitchen/requirements.txt
 RUN pip install --no-cache-dir -r /app/kitchen/requirements.txt
 COPY kitchen/ /app/kitchen/

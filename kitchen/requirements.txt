@@ -1,2 +1,3 @@
 -r ../shared/requirements.txt
 crewai
+litellm

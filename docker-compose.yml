@@ -4,7 +4,7 @@ x-python-env: &python-env
   env_file: .env
   environment:
     LLM_PROVIDER: ${LLM_PROVIDER:-fake}
-    PYTHONPATH: /app/shared:/app
+    PYTHONPATH: /app/shared:/app/harness
   restart: unless-stopped
   networks: [internal]
 
@@ -25,7 +25,7 @@ services:
     build: {context: ., dockerfile: gateway/Dockerfile}
     environment:
       LLM_PROVIDER: ${LLM_PROVIDER:-fake}
-      PYTHONPATH: /app/shared:/app
+      PYTHONPATH: /app/shared:/app/harness
       SERVICE_NAME: gateway
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-arcade}:${POSTGRES_PASSWORD:-arcade}@db:5432/${POSTGRES_DB:-arcade}
       REDIS_URL: redis://redis:6379/0
@@ -43,7 +43,7 @@ services:
     build: {context: ., dockerfile: mystery/Dockerfile}
     environment:
       LLM_PROVIDER: ${LLM_PROVIDER:-fake}
-      PYTHONPATH: /app/shared:/app
+      PYTHONPATH: /app/shared:/app/harness
       SERVICE_NAME: mystery
 
   kitchen:
@@ -51,15 +51,17 @@ services:
     build: {context: ., dockerfile: kitchen/Dockerfile}
     environment:
       LLM_PROVIDER: ${LLM_PROVIDER:-fake}
-      PYTHONPATH: /app/shared:/app
+      PYTHONPATH: /app/shared:/app/harness
       SERVICE_NAME: kitchen
+      CREWAI_DISABLE_TELEMETRY: "true"
+      OTEL_SDK_DISABLED: "true"
 
   quiz:
     <<: *python-env
     build: {context: ., dockerfile: quiz/Dockerfile}
     environment:
       LLM_PROVIDER: ${LLM_PROVIDER:-fake}
-      PYTHONPATH: /app/shared:/app
+      PYTHONPATH: /app/shared:/app/harness
       SERVICE_NAME: quiz
 
   db:

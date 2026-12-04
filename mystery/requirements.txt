@@ -6,3 +6,4 @@ langgraph-checkpoint-sqlite
 #   langchain-openai       (LLM_PROVIDER=openai)
 #   langchain-anthropic    (LLM_PROVIDER=anthropic)
 #   langchain-google-genai (LLM_PROVIDER=gemini)
+langchain-openai

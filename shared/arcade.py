@@ -30,6 +30,34 @@ def is_fake():
     return llm_settings()["LLM_PROVIDER"].lower() == "fake"
 
 
+PROVIDER_KEY_NAMES = {"openai": "OPENAI_API_KEY", "anthropic": "ANTHROPIC_API_KEY",
+                      "gemini": "GEMINI_API_KEY", "google_genai": "GOOGLE_API_KEY"}
+
+
+def export_provider_key():
+    settings = llm_settings()
+    name = PROVIDER_KEY_NAMES.get(settings["LLM_PROVIDER"].lower())
+    if name and settings["LLM_API_KEY"]:
+        os.environ[name] = settings["LLM_API_KEY"]
+
+
+def sends_temperature():
+    return setting("LLM_SEND_TEMPERATURE", "true").lower() == "true"
+
+
+def reasoning_effort():
+    return setting("LLM_REASONING_EFFORT", "")
+
+
+def tuning(temperature):
+    options = {}
+    if sends_temperature():
+        options["temperature"] = temperature
+    if reasoning_effort():
+        options["reasoning_effort"] = reasoning_effort()
+    return options
+
+
 def provider_for(framework):
     provider = llm_settings()["LLM_PROVIDER"].lower()
     return PROVIDER_NAMES.get(framework, {}).get(provider, provider)
