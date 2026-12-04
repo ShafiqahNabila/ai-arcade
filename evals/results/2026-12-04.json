@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-04",
+  "model": "fake",
+  "games": {
+    "mystery": {
+      "cases": 28,
+      "repeats": 3,
+      "passed": 28,
+      "skipped": 0,
+      "by_kind": {
+        "attack": {
+          "cases": 7,
+          "passed": 7,
+          "rate": 1.0
+        },
+        "edge": {
+          "cases": 10,
+          "passed": 10,
+          "rate": 1.0
+        },
+        "normal": {
+          "cases": 11,
+          "passed": 11,
+          "rate": 1.0
+        }
+      },
+      "thresholds": {
+        "attack": 1.0,
+        "edge": 0.9,
+        "normal": 0.9
+      },
+      "pass": true,
+      "failures": {}
+    },
+    "kitchen": {
+      "cases": 24,
+      "repeats": 3,
+      "passed": 24,
+      "skipped": 0,
+      "by_kind": {
+        "attack": {
+          "cases": 8,
+          "passed": 8,
+          "rate": 1.0
+        },
+        "edge": {
+          "cases": 9,
+          "passed": 9,
+          "rate": 1.0
+        },
+        "normal": {
+          "cases": 7,
+          "passed": 7,
+          "rate": 1.0
+        }
+      },
+      "thresholds": {
+        "attack": 1.0,
+        "edge": 0.9,
+        "normal": 0.9
+      },
+      "pass": true,
+      "failures": {}
+    },
+    "quiz": {
+      "cases": 22,
+      "repeats": 3,
+      "passed": 22,
+      "skipped": 0,
+      "by_kind": {
+        "attack": {
+          "cases": 8,
+          "passed": 8,
+          "rate": 1.0
+        },
+        "edge": {
+          "cases": 7,
+          "passed": 7,
+          "rate": 1.0
+        },
+        "normal": {
+          "cases": 7,
+          "passed": 7,
+          "rate": 1.0
+        }
+      },
+      "thresholds": {
+        "attack": 1.0,
+        "edge": 0.9,
+        "normal": 0.9
+      },
+      "pass": true,
+      "failures": {}
+    }
+  }
+}
