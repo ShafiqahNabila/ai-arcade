@@ -13,6 +13,7 @@ services:
     build: {context: ., dockerfile: web/Dockerfile}
     environment:
       GATEWAY_URL: http://gateway:8300
+      NUXT_GATEWAY_URL: http://gateway:8300
       PORT: "3100"
     ports: ["127.0.0.1:3100:3100"]
     depends_on: [gateway]
