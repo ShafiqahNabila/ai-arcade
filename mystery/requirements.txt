@@ -1,0 +1,5 @@
+-r ../shared/requirements.txt
+langchain
+langgraph
+langgraph-checkpoint-sqlite
+# add your provider package, for example langchain-openai or langchain-anthropic

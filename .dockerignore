@@ -1,0 +1,11 @@
+.env
+.git
+**/.venv
+**/__pycache__
+**/node_modules
+web/.nuxt
+web/.output
+reports
+logs
+packaging/dist
+packaging/build

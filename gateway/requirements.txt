@@ -1,0 +1,7 @@
+-r ../shared/requirements.txt
+sqlalchemy
+psycopg[binary]
+argon2-cffi
+email-validator
+PyJWT
+redis

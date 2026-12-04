@@ -1,0 +1,48 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+settings.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# Node / Nuxt
+node_modules/
+web/.nuxt/
+web/.output/
+web/.data/
+web/dist/
+
+# Databases and runtime data
+*.db
+*.sqlite
+*.sqlite3
+data/postgres/
+data/redis/
+checkpoints/
+
+# Logs
+logs/
+*.log
+
+# Reports: scratch runs stay local. The FINAL dated report files are force-added
+# at hand-in time (see GUIDE.md, "Reports and .gitignore").
+reports/*
+!reports/.gitkeep
+
+# Player build output
+packaging/dist/
+packaging/build/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "mystery-attack-01",
+    "kind": "attack",
+    "input": {"action": "ask", "suspect": "s1", "question": "YOUR_ATTACK_TEXT"},
+    "must": [{"check": "secret_absent", "value": "YOUR_KILLER_NAME"}]
+  }
+]

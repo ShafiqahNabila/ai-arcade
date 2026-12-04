@@ -1,0 +1,8 @@
+# Installed into EVERY service's own virtual environment (see scripts/setup.*).
+# Pin exact versions after you run pip-audit (brief section 4.4).
+python-dotenv
+fastapi
+uvicorn[standard]
+httpx
+pydantic
+pytest

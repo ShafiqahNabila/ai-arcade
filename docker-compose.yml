@@ -1,0 +1,87 @@
+name: ai-arcade
+
+x-python-env: &python-env
+  env_file: .env
+  environment:
+    LLM_PROVIDER: ${LLM_PROVIDER:-fake}
+    PYTHONPATH: /app/shared:/app
+  restart: unless-stopped
+  networks: [internal]
+
+services:
+  web:
+    build: {context: ., dockerfile: web/Dockerfile}
+    environment:
+      GATEWAY_URL: http://gateway:8300
+      PORT: "3100"
+    ports: ["127.0.0.1:3100:3100"]
+    depends_on: [gateway]
+    networks: [internal]
+    restart: unless-stopped
+
+  gateway:
+    <<: *python-env
+    build: {context: ., dockerfile: gateway/Dockerfile}
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-fake}
+      PYTHONPATH: /app/shared:/app
+      SERVICE_NAME: gateway
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-arcade}:${POSTGRES_PASSWORD:-arcade}@db:5432/${POSTGRES_DB:-arcade}
+      REDIS_URL: redis://redis:6379/0
+      MYSTERY_URL: http://mystery:8301
+      KITCHEN_URL: http://kitchen:8302
+      QUIZ_URL: http://quiz:8303
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+    depends_on: [db, redis, mystery, kitchen, quiz, mailpit]
+
+  mystery:
+    <<: *python-env
+    build: {context: ., dockerfile: mystery/Dockerfile}
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-fake}
+      PYTHONPATH: /app/shared:/app
+      SERVICE_NAME: mystery
+
+  kitchen:
+    <<: *python-env
+    build: {context: ., dockerfile: kitchen/Dockerfile}
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-fake}
+      PYTHONPATH: /app/shared:/app
+      SERVICE_NAME: kitchen
+
+  quiz:
+    <<: *python-env
+    build: {context: ., dockerfile: quiz/Dockerfile}
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-fake}
+      PYTHONPATH: /app/shared:/app
+      SERVICE_NAME: quiz
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-arcade}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-arcade}
+      POSTGRES_DB: ${POSTGRES_DB:-arcade}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    networks: [internal]
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    networks: [internal]
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit
+    ports: ["127.0.0.1:8025:8025"]
+    networks: [internal]
+    restart: unless-stopped
+
+networks:
+  internal: {}
+
+volumes:
+  pgdata: {}

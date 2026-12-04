@@ -1,0 +1,11 @@
+{
+  "title": "YOUR_CASE_TITLE",
+  "suspects": [
+    {"id": "s1", "name": "YOUR_NAME", "role": "YOUR_ROLE", "voice": "how they speak",
+     "alibi": "where they say they were", "knows": ["a fact"], "hides": ["a secret"]}
+  ],
+  "rooms": [
+    {"id": "r1", "name": "YOUR_ROOM", "clues": [{"id": "c1", "text": "YOUR_CLUE"}]}
+  ],
+  "weapons": [{"id": "w1", "name": "YOUR_WEAPON"}]
+}

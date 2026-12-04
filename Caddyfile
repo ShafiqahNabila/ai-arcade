@@ -1,0 +1,12 @@
+{
+	admin off
+}
+
+arcade.localhost {
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy 127.0.0.1:3100
+}
+
+http://arcade.localhost {
+	redir https://arcade.localhost{uri} permanent
+}
