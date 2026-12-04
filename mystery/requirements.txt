@@ -2,4 +2,7 @@
 langchain
 langgraph
 langgraph-checkpoint-sqlite
-# add your provider package, for example langchain-openai or langchain-anthropic
+# Add the ONE package for your provider (only needed for LLM_PROVIDER other than fake):
+#   langchain-openai       (LLM_PROVIDER=openai)
+#   langchain-anthropic    (LLM_PROVIDER=anthropic)
+#   langchain-google-genai (LLM_PROVIDER=gemini)

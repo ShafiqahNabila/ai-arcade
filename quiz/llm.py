@@ -1,6 +1,21 @@
-from arcade import is_fake, llm_settings
-from fake_model import fake_reply
+import os
+
+from arcade import is_fake, llm_settings, provider_for
 
 
 def get_model():
-    raise NotImplementedError
+    settings = llm_settings()
+    if is_fake():
+        return "gemini-2.0-flash"
+    provider = provider_for("litellm")
+    if provider == "gemini":
+        if settings["LLM_API_KEY"]:
+            os.environ.setdefault("GOOGLE_API_KEY", settings["LLM_API_KEY"])
+        return settings["LLM_MODEL"]
+    from google.adk.models.lite_llm import LiteLlm
+    options = {"model": f"{provider}/{settings['LLM_MODEL']}"}
+    if settings["LLM_API_KEY"]:
+        options["api_key"] = settings["LLM_API_KEY"]
+    if settings["LLM_BASE_URL"]:
+        options["api_base"] = settings["LLM_BASE_URL"]
+    return LiteLlm(**options)

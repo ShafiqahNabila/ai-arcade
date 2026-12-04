@@ -33,6 +33,8 @@ services:
       QUIZ_URL: http://quiz:8303
       SMTP_HOST: mailpit
       SMTP_PORT: "1025"
+      TRUSTED_PROXIES: 172.16.0.0/12,10.0.0.0/8,192.168.0.0/16
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
     depends_on: [db, redis, mystery, kitchen, quiz, mailpit]
 
   mystery:
@@ -65,12 +67,14 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-arcade}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-arcade}
       POSTGRES_DB: ${POSTGRES_DB:-arcade}
+    ports: ["127.0.0.1:5432:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
     networks: [internal]
     restart: unless-stopped
 
   redis:
     image: redis:7-alpine
+    ports: ["127.0.0.1:6379:6379"]
     networks: [internal]
     restart: unless-stopped
 

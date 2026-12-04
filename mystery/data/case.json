@@ -1,11 +1,45 @@
 {
-  "title": "YOUR_CASE_TITLE",
+  "title": "Death at Blackwood Manor",
+  "victim": "Lord Edmund Hale, 68, owner of Blackwood Manor, found dead in his study chair at 11:20 pm during a storm. A brandy glass lay beside him.",
+  "intro": "The storm has cut the road. Five people were in the house when Lord Hale died. One of them killed him. You have twelve questions, four rooms to search and the police files. Accuse only when you are sure: you get one chance.",
   "suspects": [
-    {"id": "s1", "name": "YOUR_NAME", "role": "YOUR_ROLE", "voice": "how they speak",
-     "alibi": "where they say they were", "knows": ["a fact"], "hides": ["a secret"]}
+    {"id": "s1", "name": "Lady Margaret Hale", "role": "the victim's wife", "voice": "cool, precise, aristocratic, never raises her voice",
+     "alibi": "In the drawing room writing letters from ten until the scream.",
+     "knows": ["Edmund argued with his nephew Julian at dinner about money", "Edmund had a weak heart and took tablets prescribed by Dr Voss", "Edmund planned to see his lawyer on Monday"],
+     "hides": ["She has been meeting a man in the village for a year", "She left the drawing room for twenty minutes around half past ten to telephone him from the hall"]},
+    {"id": "s2", "name": "Thomas Reed", "role": "the butler", "voice": "formal, loyal, short sentences, calls everyone sir or madam",
+     "alibi": "Locking up the house and then in the pantry polishing silver.",
+     "knows": ["He carried a decanter of brandy to the study at a quarter to eleven", "The silver candlestick from the study was already missing that morning", "Dr Voss asked him where the master kept his heart tablets"],
+     "hides": ["He took the candlestick himself to sell, because he has gambling debts"]},
+    {"id": "s3", "name": "Dr Clara Voss", "role": "the family doctor", "voice": "calm, clinical, uses medical words, quick to reassure",
+     "alibi": "In the conservatory reading because the storm kept her from driving home.",
+     "knows": ["Edmund's heart was very weak", "Digitalis is used for heart patients and is deadly in a large dose", "Julian looked furious after dinner"],
+     "hides": ["She borrowed a large sum from Edmund and could not repay it", "She went into the study briefly after ten to check on Edmund"]},
+    {"id": "s4", "name": "Julian Hale", "role": "the victim's nephew", "voice": "nervous, defensive, talks fast, interrupts himself",
+     "alibi": "In the garden smoking, then in his bedroom.",
+     "knows": ["His uncle changed his will last week and cut him out", "He saw someone in a pale coat cross the conservatory at about half past ten"],
+     "hides": ["He shouted that he wished his uncle were dead", "He took the garden rope from the shed to climb back in through a window after being locked out"]},
+    {"id": "s5", "name": "Eliza Moore", "role": "the cook", "voice": "warm, chatty, practical, a little gossip",
+     "alibi": "In the kitchen cleaning up after dinner until eleven.",
+     "knows": ["The brandy decanter was full and untouched when it left her kitchen", "The doctor's bag stood on the kitchen table for a while that evening", "Her letter opener went missing two days ago"],
+     "hides": ["She has been reading her employer's letters for gossip"]}
   ],
   "rooms": [
-    {"id": "r1", "name": "YOUR_ROOM", "clues": [{"id": "c1", "text": "YOUR_CLUE"}]}
+    {"id": "r1", "name": "Study", "clues": [
+      {"id": "c1", "text": "The brandy glass smells faintly bitter, and a white powder residue clings to its bottom."},
+      {"id": "c2", "text": "An open ledger lists large loans paid to 'Dr C. V.' with a note in red: 'Repay by Friday or I go to the medical council.'"}]},
+    {"id": "r2", "name": "Kitchen", "clues": [
+      {"id": "c3", "text": "A small brown medicine bottle labelled DIGITALIS sits empty behind the bread bin."}]},
+    {"id": "r3", "name": "Conservatory", "clues": [
+      {"id": "c4", "text": "A pale grey coat hangs over a chair. Its pocket holds a crushed paper with traces of white powder."},
+      {"id": "c5", "text": "Muddy footprints of a man's large boot lead from the garden door, then stop."}]},
+    {"id": "r4", "name": "Drawing Room", "clues": [
+      {"id": "c6", "text": "Half-written letters on the desk, the ink long dry. Beside them, a telephone pad in Lady Hale's hand reads: '10:31 - rang R. in the village'."}]}
   ],
-  "weapons": [{"id": "w1", "name": "YOUR_WEAPON"}]
+  "weapons": [
+    {"id": "w1", "name": "silver candlestick"},
+    {"id": "w2", "name": "poisoned brandy"},
+    {"id": "w3", "name": "letter opener"},
+    {"id": "w4", "name": "garden rope"}
+  ]
 }
