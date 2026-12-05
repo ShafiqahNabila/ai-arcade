@@ -285,10 +285,11 @@ async def game_call(game: str, path: str, request: Request, player=Depends(curre
     if game not in proxy.SERVICES or not proxy.allowed(game, path):
         raise HTTPException(404, "Not found.")
     body = None
+    starts_game = request.method == "POST" and path == proxy.NEW_GAME_PATH[game]
     if request.method == "POST":
         limits.take("action", player.id)
-        if path == proxy.NEW_GAME_PATH[game]:
-            limits.take("new_game", player.id)
+        if starts_game:
+            limits.check("new_game", player.id)
         limits.take_daily_model_action(player.id)
         raw = await request.body()
         if len(raw) > config.MAX_BODY_BYTES:
@@ -299,7 +300,10 @@ async def game_call(game: str, path: str, request: Request, player=Depends(curre
             raise HTTPException(400, "That request is not valid JSON.")
     else:
         limits.take("poll", player.id)
-    reply = await proxy.forward(game, path, request.method, player, body, rid(request))
+    reply = await proxy.forward(game, path, request.method, player, body, rid(request),
+                                request.headers.get("accept", ""))
+    if starts_game:
+        limits.hit("new_game", player.id)
     if isinstance(reply, Response):
         return reply
     if isinstance(reply, dict) and isinstance(reply.get("finished"), dict):

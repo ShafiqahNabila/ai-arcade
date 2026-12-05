@@ -4,7 +4,7 @@ WORKDIR /app
 COPY shared/ /app/shared/
 COPY harness/ /app/harness/
 COPY gateway/requirements.txt /app/gateway/requirements.txt
-RUN pip install --no-cache-dir -r /app/gateway/requirements.txt
+RUN pip install --no-cache-dir --default-timeout=120 --retries 10 -r /app/gateway/requirements.txt
 COPY gateway/ /app/gateway/
 WORKDIR /app/gateway
 USER arcade

@@ -4,7 +4,7 @@ WORKDIR /app
 COPY shared/ /app/shared/
 COPY harness/ /app/harness/
 COPY quiz/requirements.txt /app/quiz/requirements.txt
-RUN pip install --no-cache-dir -r /app/quiz/requirements.txt
+RUN pip install --no-cache-dir --default-timeout=120 --retries 10 -r /app/quiz/requirements.txt
 COPY quiz/ /app/quiz/
 WORKDIR /app/quiz
 USER arcade

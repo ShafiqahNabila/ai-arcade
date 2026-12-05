@@ -9,3 +9,7 @@ reports
 logs
 packaging/dist
 packaging/build
+**/checkpoints
+**/*.db
+cookies.txt
+caddy.exe
