@@ -3,6 +3,7 @@
     python report.py                      asks "Continue? (y/n)", then plays 20 real games of each game + 1 warm-up
     python report.py --runs 20 --yes      the same without asking (what arcade.json's report_command runs)
     python report.py --model fake --runs 3 --yes     a free dry run with the practice model (files get a dryrun_ prefix)
+    python report.py --runs 20 --yes --label before  the same, but the files get a before_ prefix (for "one change")
 
 Writes reports/cost_report_<date>.csv (one row per model call), reports/cost_report_<date>.md and reports/summary.json.
 Every number in summary.json is computed from the CSV rows, so anyone can recompute it.
@@ -211,6 +212,7 @@ def main():
     parser.add_argument("--model", choices=["real", "fake"], default="real")
     parser.add_argument("--games", nargs="*", choices=GAMES, default=GAMES)
     parser.add_argument("--limit", type=float, default=None, help="stop when this many US dollars are spent")
+    parser.add_argument("--label", default="", help="name prefix for the files, for example before")
     args = parser.parse_args()
 
     load_env()
@@ -247,14 +249,14 @@ def main():
 
     REPORTS.mkdir(exist_ok=True)
     today = date.today().isoformat()
-    prefix = "dryrun_" if args.model == "fake" else ""
+    prefix = ("dryrun_" if args.model == "fake" else "") + (f"{args.label.strip('_')}_" if args.label else "")
     csv_path = REPORTS / f"{prefix}cost_report_{today}.csv"
     with open(csv_path, "w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=CSV_COLUMNS)
         writer.writeheader()
         writer.writerows(rows)
     summary = {"price_input_per_m": price_in, "price_output_per_m": price_out, "model": model, "date": today,
-               **summaries}
+               "reasoning_effort": os.environ.get("LLM_REASONING_EFFORT", ""), **summaries}
     (REPORTS / f"{prefix}summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     md_path = REPORTS / f"{prefix}cost_report_{today}.md"
     write_markdown(md_path, today, model, price_in, price_out, summaries, actions, rows, stopped)
