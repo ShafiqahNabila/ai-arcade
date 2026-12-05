@@ -1,5 +1,6 @@
 name: release
 
+# Push a tag such as v1.0.0 to build both Player build installers and attach them to a GitHub Release.
 on:
   push:
     tags: ["v*"]
@@ -10,8 +11,9 @@ permissions:
 jobs:
   player-build:
     strategy:
+      fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest]
+        os: [windows-latest, ubuntu-22.04]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -19,7 +21,15 @@ jobs:
         with: {python-version: "3.12"}
       - uses: actions/setup-node@v4
         with: {node-version: lts/*}
-      - run: echo "TODO run packaging/build script for ${{ matrix.os }} (see packaging/README.md)"
+      - name: Install uv
+        run: pip install uv
+      - name: Install Inno Setup
+        if: runner.os == 'Windows'
+        run: choco install innosetup -y --no-progress
+      - name: Build installer
+        run: python packaging/build.py --version ${{ github.ref_name }}
       - uses: softprops/action-gh-release@v2
         with:
-          files: packaging/dist/*
+          files: |
+            dist/AIArcade-Setup-*.exe
+            dist/AIArcade-linux-*.tar.gz

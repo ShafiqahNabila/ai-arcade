@@ -161,6 +161,7 @@ def test_game_action_limit_is_server_side(client, make_player, monkeypatch):
     codes = [client.post("/api/games/quiz/games/abc/answer", json={"choice": 1}).status_code for _ in range(4)]
     assert codes == [200, 200, 200, 429]
 
+
 def test_failed_game_starts_do_not_use_up_the_new_game_limit(client, make_player, monkeypatch):
     from fastapi import HTTPException
 
@@ -178,6 +179,7 @@ def test_failed_game_starts_do_not_use_up_the_new_game_limit(client, make_player
     monkeypatch.setattr(proxy, "forward", working)
     codes = [client.post("/api/games/quiz/games", json={}).status_code for _ in range(3)]
     assert codes == [200, 200, 429]
+
 
 def test_page_cannot_post_a_score(client, make_player):
     player = make_player()
