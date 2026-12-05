@@ -52,8 +52,8 @@ def start_cooking(order_id, player_id, ingredients, allergies, servings=2, reque
 
 
 def _cook(job, request_id):
-    from flow import CookingFlow
     try:
+        from flow import CookingFlow  # inside try: if CrewAI cannot load, the order fails instead of hanging
         flow = CookingFlow()
         flow.report = job["progress"].append
         flow.request_id = request_id

@@ -13,6 +13,7 @@ first: no Python, Node.js, Docker or terminal.
 | The web pages | `web/` | `nuxt generate` builds plain HTML, JS and CSS, so no Node.js is needed |
 | Web server | `launcher/web_server.py` | Serves the pages and forwards `/api/*` to the gateway with the same allow-list as the Nuxt server route |
 | Launcher | `launcher/launcher.py` | The window the player opens (below) |
+| Service starter | `launcher/run_service.py` | Starts each service after `site.addsitedir()` on its packages folder, so `.pth` files run (pywin32 needs this on Windows). `build.py` imports each service's main libraries the same way, so a broken package fails the build, not the player's game |
 
 No `.env`, no keys, no database and no test accounts are packaged: `build.py` refuses to build if it finds any.
 

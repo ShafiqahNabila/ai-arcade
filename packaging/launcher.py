@@ -230,11 +230,13 @@ def service_env(settings):
 def start_process(name, env):
     if name == "web":
         site, cwd = APP / "svc" / "gateway" / "site", APP
-        command = [str(CHILD_PYTHON), str(APP / "launcher" / "web_server.py")]
+        command = [str(CHILD_PYTHON), str(APP / "launcher" / "run_service.py"), str(site),
+                   str(APP / "launcher" / "web_server.py")]
         paths = [site]
     else:
         site, cwd = APP / "svc" / name / "site", APP / "svc" / name / "code"
-        command = [str(CHILD_PYTHON), "-m", "uvicorn", "main:app", "--host", "127.0.0.1", "--port", str(PORTS[name])]
+        command = [str(CHILD_PYTHON), str(APP / "launcher" / "run_service.py"), str(site),
+                   "uvicorn", "main:app", "--host", "127.0.0.1", "--port", str(PORTS[name])]
         paths = [site, APP / "shared", APP / "harness", cwd]
     log = open(DATA / "logs" / f"{name}.out.log", "a", encoding="utf-8")
     child_env = dict(env, PYTHONPATH=os.pathsep.join(str(p) for p in paths), SERVICE_NAME=name)

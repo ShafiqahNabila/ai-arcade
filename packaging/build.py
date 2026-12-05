@@ -19,6 +19,14 @@ OUT = DIST / "AIArcade"
 WINDOWS = os.name == "nt"
 SERVICES = ["gateway", "mystery", "kitchen", "quiz"]
 EXTRA_PACKAGES = {"mystery": ["langchain-openai", "langchain-anthropic", "langchain-google-genai"]}
+# Imported after each install, the way run_service.py starts the service, so a broken package fails the build
+# instead of a player's game.
+IMPORT_CHECKS = {
+    "gateway": "fastapi, uvicorn, sqlalchemy, argon2, jwt, httpx, starlette.staticfiles",
+    "mystery": "uvicorn, langgraph.graph, langgraph.checkpoint.sqlite, langchain.chat_models, langchain_openai",
+    "kitchen": "uvicorn, litellm, crewai, crewai.flow.flow",
+    "quiz": "uvicorn, litellm, google.adk.agents, google.adk.runners, google.adk.models.lite_llm",
+}
 SKIP = shutil.ignore_patterns(".venv", "__pycache__", "tests", "checkpoints", "*.db", "*.log", ".pytest_cache",
                               ".env", "cookies.txt")
 
@@ -48,6 +56,14 @@ def install_services(python):
         run([python, "-m", "pip", "install", "--no-cache-dir", "--disable-pip-version-check",
              "--default-timeout=120", "--retries", "10", "--break-system-packages",
              "--target", site, "-r", ROOT / service / "requirements.txt", *EXTRA_PACKAGES.get(service, [])])
+        check_imports(python, service, site, code)
+
+
+def check_imports(python, service, site, code):
+    script = f"import site, sys; site.addsitedir(sys.argv[1]); import {IMPORT_CHECKS[service]}; print('imports ok')"
+    env = dict(os.environ, PYTHONNOUSERSITE="1", PYTHONPATH="", CREWAI_DISABLE_TELEMETRY="true",
+               OTEL_SDK_DISABLED="true")
+    run([python, "-c", script, site], cwd=code, env=env)
 
 
 def build_web():
@@ -93,7 +109,7 @@ def main():
     for folder in ("shared", "harness"):
         shutil.copytree(ROOT / folder, OUT / folder, ignore=SKIP)
     (OUT / "launcher").mkdir()
-    for name in ("launcher.py", "web_server.py"):
+    for name in ("launcher.py", "web_server.py", "run_service.py"):
         shutil.copy2(ROOT / "packaging" / name, OUT / "launcher" / name)
     build_web()
     (OUT / "VERSION").write_text(version, encoding="utf-8")
