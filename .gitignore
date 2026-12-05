@@ -46,3 +46,6 @@ packaging/build/
 Thumbs.db
 .vscode/
 .idea/
+
+# Caddy
+caddy.exe
