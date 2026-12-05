@@ -61,7 +61,7 @@ week 5 stages 8-11, week 6 builds, docs, self-check.
 - Order inside `register` matters: clean, check, check, compare, hash, save, and turn the database duplicate error into 409.
 - `login`: verify against `DUMMY_HASH` when the user is unknown, so timing is equal.
 - Reset links: put the token in the link the email carries, but in `reset.vue` move it into the POST body and clear it from the address bar.
-- Done when: every test in `gateway/tests/test_accounts.py` passes (remove the `@TODO` skip as you write each one).
+- Done when: every test in `gateway/tests/test_accounts.py` passes.
 
 ### Stage 3: JWT and limits
 - Cookie: `HttpOnly`, `SameSite=Lax` (or Strict), `Secure` when served over HTTPS (`COOKIE_SECURE`). Set it in the gateway response; the Nuxt proxy passes `Set-Cookie` through.
@@ -127,7 +127,7 @@ week 5 stages 8-11, week 6 builds, docs, self-check.
 
 ## 3. Two builds (brief section 10)
 - **Developer build** = this repository + `scripts/` + `docker-compose.yml`.
-- **Player build** = `packaging/`: freeze the services, bundle the built Nuxt app, write `launcher.py`, make an installer per OS. Push a tag `v1.0.0` and `.github/workflows/release.yml` builds and attaches them to Releases once you finish its TODO step.
+- **Player build** = `packaging/`: a portable Python with each service's packages, the pre-built Nuxt pages, `launcher.py`, and an installer per OS. Pushing a tag such as `v1.0.3` makes `.github/workflows/release.yml` build them and attach them to Releases.
 
 ## 4. Reports and `.gitignore`
 The brief says to ignore `reports/`, but the grader must read `reports/cost_report_<date>.csv`, `.md` and `summary.json`.
