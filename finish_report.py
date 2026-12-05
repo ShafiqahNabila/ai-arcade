@@ -102,6 +102,18 @@ def fill_markdown(before, after):
     return text
 
 
+def fill_before_markdown(before, after):
+    path = REPORTS / f"before_cost_report_{before['date']}.md"
+    if not path.exists():
+        return
+    head, marker, _ = path.read_text(encoding="utf-8").partition("## One change, tested by re-running")
+    if marker:
+        path.write_text(head + marker + "\n\n" + (
+            f"This is the run before the change (`LLM_REASONING_EFFORT={before.get('reasoning_effort') or 'default'}`). "
+            f"The change and the before/after comparison are in the last section of "
+            f"`cost_report_{after['date']}.md`.\n"), encoding="utf-8")
+
+
 def costliest_step(report_text):
     found = re.search(r"The most expensive step is \*\*(.+?)\*\* in (.+?), at ([\d.]+)%", report_text or "")
     return found.groups() if found else None
@@ -155,6 +167,8 @@ def main():
         sys.exit("reports/summary.json not found. Run `python report.py --runs 20 --yes` first.")
     before = load("before_summary.json")
     report_text = fill_markdown(before, after)
+    if before:
+        fill_before_markdown(before, after)
     text = README.read_text(encoding="utf-8")
     text = fill_table(text, after)
     text = fill_findings(text, findings(before, after, report_text))

@@ -52,11 +52,11 @@ cases. Last result: see `evals/results/`.
 
 | Game | Average cost per game | p95 latency per call | Average game time |
 |---|---|---|---|
-| Midnight Mansion | $0.0003 | 2.868 s | 7.351 s |
-| Fridge Wars | $0.0594 | 5.808 s | 15.863 s |
+| Midnight Mansion | $0.0003 | 2.704 s | 7.112 s |
+| Fridge Wars | $0.0007 | 5.836 s | 15.001 s |
 | Quiz Showdown | $0.0000 | 0.0 s | 0.0 s |
 
-Model: `gpt-6-luna` (reasoning effort `low`), 2026-12-06. Estimated cost per 1,000 games (equal mix of the three): **$19.90**. Full report: `reports/cost_report_2026-12-06.md`.
+Model: `gpt-6-luna` (reasoning effort `low`), 2026-12-06. Estimated cost per 1,000 games (equal mix of the three): **$0.3230**. Full report: `reports/cost_report_2026-12-06.md`.
 
 ## Developers
 See `DEVELOPING.md` (set up, start, test, folder map, how to add a game, collaborator rules) and `ARCHITECTURE.md`
@@ -64,10 +64,10 @@ See `DEVELOPING.md` (set up, start, test, folder map, how to add a game, collabo
 Every part is explained in `docs/explained/`.
 
 ## Findings
-- **Cost is low, but not even.** With `gpt-6-luna`, one game costs between $0.0000 and $0.0594; Fridge Wars is the most expensive because it makes about 4.9 model calls per game.
-- **Where the money goes.** The single most expensive step is `cook` in Fridge Wars (56.6% of all spend), so that is the first place to make cheaper.
-- **Latency is what players feel.** Fridge Wars takes 15.863 s per game on average; the slowest calls (p95) take up to 5.808 s, so the games stream text or show progress while they wait.
-- **One change, measured.** Lowering the reasoning effort from `medium` to `low` changed the arcade cost per 1,000 games by -3.8% (see the last section of the cost report). The eval gate still has to pass after a change like this, so quality is checked, not assumed.
+- **Cost is low, but not even.** With `gpt-6-luna`, one game costs between $0.0000 and $0.0007; Fridge Wars is the most expensive because it makes about 4.4 model calls per game.
+- **Where the money goes.** The single most expensive step is `cook` in Fridge Wars (45.4% of all spend), so that is the first place to make cheaper.
+- **Latency is what players feel.** Fridge Wars takes 15.001 s per game on average; the slowest calls (p95) take up to 5.836 s, so the games stream text or show progress while they wait.
+- **One change, measured.** Lowering the reasoning effort from `medium` to `low` changed the arcade cost per 1,000 games by -28.0% (see the last section of the cost report). The eval gate still has to pass after a change like this, so quality is checked, not assumed.
 - **The practice model made testing free.** All unit tests, the 74 eval cases and the dry-run report run on `LLM_PROVIDER=fake`, so only the final report and real play cost money.
 - **The attacks showed the guard rails matter.** The eval attack cases (prompt injection, secret extraction, allergy bypass) failed before the harness fixes and pass now; see `HARNESS.md`.
 
