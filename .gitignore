@@ -49,3 +49,7 @@ Thumbs.db
 
 # Player build output
 dist/
+
+# Local tools and test files that must never be committed
+caddy.exe
+cookies.txt
